@@ -66,3 +66,6 @@ def test_multiple_inheritance():
 
     assert calendar_clock.get_date() == '12/08/2018'
     assert calendar_clock.get_time() == '11:23 PM'
+
+    # Verify the method resolution order of multiple inheritance.
+    assert CalendarClock.__mro__[:3] == (CalendarClock, Clock, Calendar)
