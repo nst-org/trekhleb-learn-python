@@ -77,6 +77,10 @@ def test_modules():
     assert fibonacci_smaller_than(100) == [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]
     assert fibonacci_module_renamed.fibonacci_smaller_than(10) == [0, 1, 1, 2, 3, 5, 8]
 
+    # Within a module, the module's name is available as the global variable __name__. For an
+    # imported module it is the file name without .py.
+    assert fibonacci_module.__name__ == 'fibonacci_module'
+
     # If you intend to use a function often you can assign it to a local name.
     fibonacci = fibonacci_module.fibonacci_smaller_than
     assert fibonacci(100) == [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]
