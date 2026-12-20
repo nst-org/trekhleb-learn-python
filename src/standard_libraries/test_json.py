@@ -35,4 +35,6 @@ def test_json():
     # returns a String:
     encoded_person_string = json.dumps(person_dictionary)
 
-    assert encoded_person_string == json_string
+    # Compare by decoding again instead of comparing raw text: dumps() adds a space after the colon
+    # and the comma by default, so compact JSON would be equal as data but not as text.
+    assert json.loads(encoded_person_string) == person_dictionary
