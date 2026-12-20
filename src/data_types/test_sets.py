@@ -23,6 +23,12 @@ def test_sets():
 
     assert isinstance(fruits_set_via_constructor, set)
 
+    # Careful: empty curly brackets {} make an empty dictionary, not a set.
+    # Use set() to create an empty set.
+    assert isinstance({}, dict)
+    assert isinstance(set(), set)
+    assert len(set()) == 0
+
 
 def test_set_methods():
     """Set methods"""
