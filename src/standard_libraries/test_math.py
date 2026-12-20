@@ -41,7 +41,7 @@ def test_random():
 
     # Random integer chosen from range(6)
     random_integer = random.randrange(6)  # i.e. 4
-    assert 0 <= random_integer <= 6
+    assert 0 <= random_integer < 6
 
 
 def test_statistics():
